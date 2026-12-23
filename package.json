@@ -1,0 +1,19 @@
+{
+  "description": "Invoice-to-split receipts for freelancers and small teams paid on Stellar. Humans pay by link, agents pay via HTTP 402.",
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "name": "orbitsplit",
+  "optionalDependencies": {
+    "@stellar/stellar-sdk": "^14.0.0"
+  },
+  "scripts": {
+    "demo:testnet": "node scripts/testnet-pay.mjs",
+    "start": "node src/server.js",
+    "test": "node --test",
+    "demo:usdc": "node scripts/testnet-usdc.mjs"
+  },
+  "type": "module",
+  "version": "0.2.0"
+}

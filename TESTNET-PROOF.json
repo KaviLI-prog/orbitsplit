@@ -1,0 +1,70 @@
+{
+  "generatedAt": "2026-12-23T00:50:53.587Z",
+  "network": "stellar:testnet",
+  "asset": {
+    "code": "USDC",
+    "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+    "sac": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA"
+  },
+  "accounts": {
+    "payer": "GAHRI77A3WLAFHLAP4G7QYKN2HSTHLVIIJDOGAIK2VKPG4WJ2DQDXQ3Q",
+    "operating": "GBUQSTY2E2UXFOR4ESPO4U4PO4AQK6KQJ5L65GJD6TWWF32UANFSKYB7",
+    "taxReserve": "GDY5GTDGKBVXELHWFR5FDP5F7WXUBCY3F3R27TABGE2332QE2AU2D5ZI"
+  },
+  "trustlineTxs": {
+    "payer": "be2a1d3474503ce600e84d8dd5d14f7c16aa0369b4506736b059e03d8814e927",
+    "operating": "50c3a65c4eaa266a9c9d90f0f6f8798cbbe7ae1fe9e6361d4d48f11e994f9d53",
+    "taxReserve": "447a33625fb8c32579ea66acab37c10f7421fdd07aeb2026af3dec8459c71e71"
+  },
+  "dexBuyTx": "baff5d4317f158d1e1e4b1247103a60cecb999ee92d60ad4e11c15287b9d83f7",
+  "invoice": {
+    "id": "44d934c6-1794-4b4f-8d59-9a520d6a7fa3",
+    "title": "OrbitSplit USDC demo invoice",
+    "total": "25",
+    "memoHash": "26c259b709f221b4657ed065a31aa2e33cb6a863e5c4ea9de17bc20b82c7e559",
+    "splits": [
+      {
+        "label": "Operating",
+        "address": "GBUQSTY2E2UXFOR4ESPO4U4PO4AQK6KQJ5L65GJD6TWWF32UANFSKYB7",
+        "bps": 8000,
+        "stroops": "200000000",
+        "amount": "20"
+      },
+      {
+        "label": "Tax reserve",
+        "address": "GDY5GTDGKBVXELHWFR5FDP5F7WXUBCY3F3R27TABGE2332QE2AU2D5ZI",
+        "bps": 2000,
+        "stroops": "50000000",
+        "amount": "5"
+      }
+    ]
+  },
+  "splitPaymentTx": "baf047adaa154f1a5558fb26fff088b86efc6702f889f45867b15ceb659d63cf",
+  "explorer": "https://stellar.expert/explorer/testnet/tx/baf047adaa154f1a5558fb26fff088b86efc6702f889f45867b15ceb659d63cf",
+  "horizonVerification": {
+    "found": true,
+    "txSuccessful": true,
+    "termsIntact": true,
+    "memoMatches": true,
+    "assetMatches": true,
+    "splitsMatch": true,
+    "amountMatches": true,
+    "ok": true,
+    "txHash": "baf047adaa154f1a5558fb26fff088b86efc6702f889f45867b15ceb659d63cf",
+    "ledger": 6392679,
+    "createdAt": "2026-12-23T00:50:52Z",
+    "sourceAccount": "GAHRI77A3WLAFHLAP4G7QYKN2HSTHLVIIJDOGAIK2VKPG4WJ2DQDXQ3Q",
+    "payments": [
+      {
+        "to": "GBUQSTY2E2UXFOR4ESPO4U4PO4AQK6KQJ5L65GJD6TWWF32UANFSKYB7",
+        "amount": "20.0000000",
+        "asset": "USDC"
+      },
+      {
+        "to": "GDY5GTDGKBVXELHWFR5FDP5F7WXUBCY3F3R27TABGE2332QE2AU2D5ZI",
+        "amount": "5.0000000",
+        "asset": "USDC"
+      }
+    ]
+  }
+}
