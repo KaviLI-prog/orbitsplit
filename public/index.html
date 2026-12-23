@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OrbitSplit — get paid on Stellar, split on arrival</title>
+<style>body{font-family:system-ui,sans-serif;max-width:720px;margin:40px auto;padding:0 20px;line-height:1.55;color:#14161a}
+h1{font-size:2rem;margin-bottom:.2em}.sub{color:#555}label{display:block;margin:14px 0 4px;font-weight:600}
+input{width:100%;padding:10px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
+button{margin-top:18px;padding:12px 22px;border:0;border-radius:8px;background:#14161a;color:#fff;cursor:pointer}
+pre{background:#f4f4f6;padding:16px;border-radius:8px;overflow:auto;font-size:.85em}</style></head><body>
+<h1>OrbitSplit</h1><p class="sub">Freelancers paid in stablecoins still split money by hand: tax reserve, contractor, savings.
+OrbitSplit turns one invoice into one Stellar transaction that pays every bucket at once —
+with a memo-hash receipt your accountant can verify. Humans pay by link. Agents pay via HTTP 402.</p>
+<label>Invoice title</label><input id="title" value="Landing page — December">
+<label>Amount (testnet demo)</label><input id="amount" value="250">
+<label>Asset</label><select id="asset" style="width:100%;padding:10px;border:1px solid #ccc;border-radius:8px"><option>USDC</option><option>XLM</option></select>
+<label>Operating bucket address (80%)</label><input id="a" placeholder="G...">
+<label>Tax reserve address (20%)</label><input id="b" placeholder="G...">
+<button id="go">Create invoice</button><pre id="out">Fill both bucket addresses, then create.</pre>
+<script>
+document.getElementById('go').onclick=async()=>{
+ const body={title:title.value,amount:amount.value,asset:asset.value,buckets:[
+  {label:'Operating',address:a.value.trim(),bps:8000},
+  {label:'Tax reserve',address:b.value.trim(),bps:2000}]};
+ const r=await fetch('/api/invoices',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});
+ const j=await r.json();
+ out.textContent=r.ok?JSON.stringify({id:j.id,total:j.total+' '+j.asset,splits:j.splits.map(s=>s.label+': '+s.amount),humanPayLinks:j.humanPayLinks.map(l=>l.label+': '+l.uri),trustlines:'/api/invoices/'+j.id+'/trustlines',
+  memoHash:j.memoHash,agentPay:'GET /api/invoices/'+j.id+'/pay  -> 402 instructions',
+  receiptCsv:'/api/invoices/'+j.id+'/receipt.csv'},null,2):'Error: '+j.error;
+};
+</script></body></html>
